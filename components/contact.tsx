@@ -9,6 +9,25 @@ import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Mail, MapPin, Linkedin, Github, Dribbble } from "lucide-react"
 
+const BehanceIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M3 8h7.5c1.5 0 2.5 1 2.5 2.5S12 13 10.5 13H3V8z" />
+    <path d="M3 13h8c1.5 0 2.5 1 2.5 2.5S12.5 18 11 18H3v-5z" />
+    <circle cx="17.5" cy="13.5" r="3.5" />
+    <path d="M15 10h5" />
+  </svg>
+)
+
 export function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -18,8 +37,15 @@ export function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
-    console.log("Form submitted:", formData)
+
+    // Create mailto link with form data
+    const mailtoLink = `mailto:janavi.uiuxdesign@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}%0D%0A%0D%0AFrom: ${encodeURIComponent(formData.email)}`
+
+    // Open mail client
+    window.location.href = mailtoLink
+
+    // Reset form
+    setFormData({ name: "", email: "", message: "" })
   }
 
   return (
@@ -83,7 +109,7 @@ export function Contact() {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Email</p>
-                    <a href="mailto:hello@example.com" className="hover:text-primary transition-colors">
+                    <a href="mailto:janavi.uiuxdesign@gmail.com" className="hover:text-primary transition-colors">
                       janavi.uiuxdesign@gmail.com
                     </a>
                   </div>
@@ -105,7 +131,7 @@ export function Contact() {
               <h3 className="text-xl font-medium mb-6">Connect with me</h3>
               <div className="flex gap-4">
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/janavi-tambe-82a969248/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 rounded-lg border border-border hover:bg-muted transition-colors"
@@ -113,7 +139,7 @@ export function Contact() {
                   <Linkedin className="h-5 w-5" />
                 </a>
                 <a
-                  href="https://github.com"
+                  href="https://github.com/janavi29"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 rounded-lg border border-border hover:bg-muted transition-colors"
@@ -121,12 +147,20 @@ export function Contact() {
                   <Github className="h-5 w-5" />
                 </a>
                 <a
-                  href="https://dribbble.com"
+                  href="https://dribbble.com/janvi-tambe"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 rounded-lg border border-border hover:bg-muted transition-colors"
                 >
                   <Dribbble className="h-5 w-5" />
+                </a>
+                <a
+                  href="https://www.behance.net/janvitambe"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-lg border border-border hover:bg-muted transition-colors"
+                >
+                  <BehanceIcon />
                 </a>
               </div>
             </div>
